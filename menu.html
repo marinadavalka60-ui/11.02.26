@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Belle Burger | Меню</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+  <style>
+    /* ---------- ПРЕМИАЛЬНЫЕ СТИЛИ (ПОЛНОСТЬЮ ИЗ INDEX) ---------- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg-dark: #0a0a0a; --bg-card: #141414; --bg-lightdark: #1c1c1c;
+      --gold: #d4af37; --gold-light: #f1e1a8; --gold-dark: #b8960c;
+      --white: #ffffff; --offwhite: #f5f5f5; --gray: #a0a0a0;
+      --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      --shadow-gold: 0 8px 30px rgba(212,175,55,0.2);
+      --gradient-gold: linear-gradient(145deg, #d4af37, #b38b2d);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif; background-color: var(--bg-dark);
+      color: var(--offwhite); line-height: 1.6; font-weight: 300; overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 5px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 700; letter-spacing: 0.03em; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; height: auto; display: block; }
+    .container { max-width: 1300px; margin: 0 auto; padding: 0 30px; }
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .section-title {
+      font-size: 3rem; margin-bottom: 1.5rem; position: relative;
+      display: inline-block; color: var(--white); letter-spacing: 5px;
+      text-shadow: 0 0 10px rgba(212,175,55,0.3);
+    }
+    .section-title span { color: var(--gold); font-style: italic; }
+    .section-title::after {
+      content: ''; position: absolute; bottom: -15px; left: 0;
+      width: 100px; height: 4px; background: var(--gradient-gold);
+      border-radius: 2px; box-shadow: 0 0 10px var(--gold);
+    }
+    .btn {
+      display: inline-block; padding: 16px 44px; border: none;
+      color: var(--bg-dark); font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; background: var(--gradient-gold);
+      transition: var(--transition); cursor: pointer; font-size: 0.9rem;
+      border-radius: 50px; box-shadow: 0 4px 15px rgba(212,175,55,0.3);
+      position: relative; overflow: hidden; z-index: 1;
+    }
+    .btn::before {
+      content: ''; position: absolute; top: 0; left: -100%;
+      width: 100%; height: 100%; background: linear-gradient(145deg, #f1e1a8, #d4af37);
+      transition: left 0.5s; z-index: -1;
+    }
+    .btn:hover { box-shadow: 0 8px 25px rgba(212,175,55,0.6); transform: translateY(-3px); }
+    .btn:hover::before { left: 0; }
+    header {
+      position: fixed; top: 0; left: 0; width: 100%; padding: 25px 60px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 1000; transition: var(--transition); backdrop-filter: blur(15px);
+      background: rgba(10,10,10,0.7); border-bottom: 1px solid rgba(212,175,55,0.2);
+    }
+    header.scrolled { padding: 18px 60px; background: rgba(10,10,10,0.95); border-bottom: 1px solid rgba(212,175,55,0.5); box-shadow: 0 5px 20px rgba(0,0,0,0.4); }
+    .logo {
+      font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 800;
+      color: var(--white); letter-spacing: 8px; text-shadow: 0 0 8px rgba(212,175,55,0.5);
+    }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 45px; }
+    .nav-links a {
+      font-weight: 600; font-size: 0.9rem; letter-spacing: 2.5px; text-transform: uppercase;
+      position: relative; padding-bottom: 8px; color: var(--offwhite); transition: 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0; width: 0%; height: 2px;
+      background: var(--gradient-gold); transition: 0.4s; border-radius: 2px;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: var(--gold); }
+    .nav-links a.active::after { width: 100%; }
+    .burger-menu { display: none; font-size: 2.2rem; color: var(--gold); cursor: pointer; transition: 0.3s; }
+    .burger-menu:hover { transform: scale(1.1); }
+    footer {
+      background: #050505; padding: 70px 0 40px; border-top: 1px solid rgba(212,175,55,0.2);
+    }
+    .footer-content {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; text-align: left; align-items: start;
+    }
+    .footer-logo { font-size: 2.2rem; font-family: 'Playfair Display', serif; color: var(--white); margin-bottom: 15px; }
+    .footer-logo span { color: var(--gold); }
+    .footer-about p { color: var(--gray); margin-bottom: 20px; }
+    .footer-links h4, .footer-social h4 { color: var(--white); font-size: 1.3rem; margin-bottom: 20px; font-family: 'Playfair Display', serif; }
+    .footer-links ul { list-style: none; }
+    .footer-links li { margin-bottom: 12px; }
+    .footer-links a { color: var(--gray); transition: 0.3s; }
+    .footer-links a:hover { color: var(--gold); padding-left: 5px; }
+    .social-icons { display: flex; gap: 20px; }
+    .social-icons a {
+      display: flex; align-items: center; justify-content: center;
+      width: 50px; height: 50px; background: var(--bg-card); border-radius: 50%;
+      color: var(--gray); font-size: 1.5rem; transition: var(--transition);
+      border: 1px solid rgba(212,175,55,0.2);
+    }
+    .social-icons a:hover {
+      background: var(--gold); color: var(--bg-dark); transform: translateY(-8px); border-color: var(--gold);
+    }
+    .copyright {
+      grid-column: span 3; text-align: center; margin-top: 50px;
+      color: var(--gray); font-size: 0.9rem; border-top: 1px solid rgba(212,175,55,0.1); padding-top: 30px;
+    }
+
+    /* ---------- УНИКАЛЬНЫЕ СТИЛИ ДЛЯ МЕНЮ ---------- */
+    .page-header {
+      padding: 180px 0 60px;
+      background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
+                  url('pic/bacground.avif') center/cover fixed;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-size: 4.5rem;
+      color: var(--white);
+      text-shadow: 0 0 20px rgba(212,175,55,0.5);
+    }
+    .page-header h1 span { color: var(--gold); }
+
+    .menu-category {
+      margin-top: 80px;
+    }
+    .menu-category:first-of-type {
+      margin-top: 40px;
+    }
+    .category-title {
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: 40px;
+      font-family: 'Playfair Display', serif;
+      border-bottom: 1px solid rgba(212,175,55,0.3);
+      padding-bottom: 15px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+    .menu-item {
+      background: var(--bg-card);
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid rgba(212,175,55,0.2);
+      transition: var(--transition);
+      position: relative;
+    }
+    .menu-item:hover {
+      transform: translateY(-15px) scale(1.02);
+      border-color: var(--gold);
+      box-shadow: 0 25px 40px rgba(212,175,55,0.25);
+    }
+    .menu-img {
+      height: 260px;
+      overflow: hidden;
+      position: relative;
+    }
+    .menu-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1s;
+    }
+    .menu-item:hover .menu-img img {
+      transform: scale(1.15);
+    }
+    .menu-img::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+    }
+    .menu-info {
+      padding: 30px;
+      text-align: center;
+    }
+    .menu-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: var(--white);
+    }
+    .menu-info p {
+      color: var(--gray);
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+    .price {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+    }
+    .price small { font-size: 1rem; color: var(--gray); }
+
+    @media screen and (max-width: 1024px) {
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-content { grid-template-columns: 1fr 1fr; }
+      .copyright { grid-column: span 2; }
+    }
+    @media screen and (max-width: 900px) {
+      header { padding: 20px 30px; }
+      .nav-links {
+        position: fixed; top: 0; right: -100%; width: 80%; height: 100vh;
+        background: rgba(10,10,10,0.98); backdrop-filter: blur(20px);
+        flex-direction: column; justify-content: center; align-items: center;
+        transition: right 0.6s cubic-bezier(0.77,0,0.175,1);
+        border-left: 1px solid var(--gold); z-index: 999;
+      }
+      .nav-links.active { right: 0; }
+      .nav-links a { font-size: 1.5rem; margin: 20px 0; }
+      .burger-menu { display: block; }
+      .page-header h1 { font-size: 3rem; }
+    }
+    @media screen and (max-width: 768px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .section-title { font-size: 2.4rem; display: block; text-align: center; }
+      .section-title::after { left: 50%; transform: translateX(-50%); width: 120px; }
+      .footer-content { grid-template-columns: 1fr; text-align: center; }
+      .copyright { grid-column: span 1; }
+      .social-icons { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <a href="index.html" class="logo">BELLE<span>BURGER</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Главная</a>
+      <a href="menu.html" class="active">Меню</a>
+      <a href="about.html">О нас</a>
+      <a href="contact.html">Контакты</a>
+    </nav>
+    <div class="burger-menu" id="burger">
+      <i class="fas fa-bars"></i>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1 class="fade-in">Наше <span>меню</span></h1>
+    </div>
+  </section>
+
+  <section style="padding: 60px 0 100px;">
+    <div class="container">
+      <!-- КАТЕГОРИЯ: БУРГЕРЫ -->
+      <div class="menu-category">
+        <h2 class="category-title fade-in">Подписные бургеры</h2>
+        <div class="menu-grid">
+          <div class="menu-item fade-in">
+            <div class="menu-img">
+              <img src="pic/ec1486db9810801e234543f3b0d9406b.jpg" alt="Le Classique">
+            </div>
+            <div class="menu-info">
+              <h3>Le Classique</h3>
+              <p>Мраморная говядина Black Angus, сыр грюйер, карамелизированный лук, соус Belle</p>
+              <span class="price">1 890 <small>₽</small></span>
+            </div>
+          </div>
+          <div class="menu-item fade-in">
+            <div class="menu-img">
+              <img src="pic/Truffle-7x5-Web-and-Social-1900x1356.jpg" alt="Truffle Royale">
+            </div>
+            <div class="menu-info">
+              <h3>Truffle Royale</h3>
+              <p>Говядина вагю, чёрный трюфель, фуа-гра, руккола, бриошь ручной работы</p>
+              <span class="price">2 990 <small>₽</small></span>
+            </div>
+          </div>
+          <div class="menu-item fade-in">
+            <div class="menu-img">
+              <img src="pic/i.webp" alt="Double Black">
+            </div>
+            <div class="menu-info">
+              <h3>Double Black</h3>
+              <p>Двойная мраморная говядина, бекон, чеддер, соус BBQ с выдержанным виски</p>
+              <span class="price">2 490 <small>₽</small></span>
+            </div>
+          </div>
+          <div class="menu-item fade-in">
+            <div class="menu-img">
+              <img src="pic/dcbb16f5fca68ab3ce641c78a09faec2.jpg" alt="Wagyu Master">
+            </div>
+            <div class="menu-info">
+              <h3>Wagyu Master</h3>
+              <p>Говядина вагю A5, черная икра, соус понзу, микрозелень, бриошь с золотом</p>
+              <span class="price">4 900 <small>₽</small></span>
+            </div>
+          </div>
+          <div class="menu-item fade-in">
+            <div class="menu-img">
+              <img src="pic/024e606d304429e0dbc000fe6b6dd9e6.jpg" alt="Tartare Burger">
+            </div>
+            <div class="menu-info">
+              <h3>Tartare Burger</h3>
+              <p>Тартар из мраморной вырезки, каперсы, лук шалот, перепелиный желток</p>
+              <span class="price">3 290 <small>₽</small></span>
+            </div>
+          </div>
+          <div class="menu-item fade-in">
+            <div class="menu-img">
+              <img src="pic/be8125eeebc25976e7912a8cc0894086.jpg" alt="Lobster Roll">
+            </div>
+            <div class="menu-info">
+              <h3>Lobster Roll</h3>
+              <p>Омар, цитрусовый соус, авокадо, икра тобико, бриошь</p>
+              <span class="price">3 990 <small>₽</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- КАТЕГОРИЯ: НАПИТКИ -->
+      <div class="menu-category">
+        <h2 class="category-title fade-in">Авторские напитки</h2>
+        <div class="menu-grid">
+          <div class="menu-item fade-in">
+            <div class="menu-img">
+              <img src="pic/i (1).webp (1).webp" alt="Black Gold">
+            </div>
+            <div class="menu-info">
+              <h3>Black Gold</h3>
+              <p>Лимонад с активированным углем, лайм, имбирь, подается с золотой стружкой</p>
+              <span class="price">890 <small>₽</small></span>
+            </div>
+          </div>
+          <div class="menu-item fade-in">
+            <div class="menu-img">
+              <img src="pic/sanshajn-2-scaled.jpg" alt="Truffle Lemonade">
+            </div>
+            <div class="menu-info">
+              <h3>Truffle Lemonade</h3>
+              <p>Лимонад с трюфельным маслом, розмарин, грейпфрут</p>
+              <span class="price">1 190 <small>₽</small></span>
+            </div>
+          </div>
+          <div class="menu-item fade-in">
+            <div class="menu-img">
+              <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?q=80&w=1974&auto=format&fit=crop" alt="Berry Belle">
+            </div>
+            <div class="menu-info">
+              <h3>Berry Belle</h3>
+              <p>Смузи из лесных ягод, маракуйя, мята, кокосовое молоко</p>
+              <span class="price">890 <small>₽</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- КАТЕГОРИЯ: ДЕСЕРТЫ -->
+      <div class="menu-category">
+        <h2 class="category-title fade-in">Десерты</h2>
+        <div class="menu-grid">
+          <div class="menu-item fade-in">
+            <div class="menu-img">
+              <img src="pic/shokoladnyj.jpg" alt="Velvet Éclair">
+            </div>
+            <div class="menu-info">
+              <h3>Velvet Éclair</h3>
+              <p>Шоколадный эклер с золотым листом, малиновый кулис</p>
+              <span class="price">1 190 <small>₽</small></span>
+            </div>
+          </div>
+          <div class="menu-item fade-in">
+            <div class="menu-img">
+              <img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?q=80&w=1970&auto=format&fit=crop" alt="Crème Brûlée">
+            </div>
+            <div class="menu-info">
+              <h3>Crème Brûlée</h3>
+              <p>Классический десерт с ванилью и карамельной корочкой, подается с ягодами</p>
+              <span class="price">890 <small>₽</small></span>
+            </div>
+          </div>
+          <div class="menu-item fade-in">
+            <div class="menu-img">
+              <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=1964&auto=format&fit=crop" alt="Chocolate Fondant">
+            </div>
+            <div class="menu-info">
+              <h3>Fondant</h3>
+              <p>Шоколадный фондан с жидкой сердцевиной, пломбир</p>
+              <span class="price">990 <small>₽</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 80px;">
+        <a href="contact.html" class="btn fade-in">Забронировать столик</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-about">
+        <div class="footer-logo">BELLE<span>BURGER</span></div>
+        <p>Ресторан высокой бургерной культуры. Только лучшие ингредиенты, авторский подход и безупречный сервис.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="menu.html">Меню</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="contact.html">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer-social">
+        <h4>Мы в соцсетях</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-telegram-plane"></i></a>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>© 2026 Belle Burger. Все права защищены. Элитная гастрономия.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Мобильное меню
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      navLinks.classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 900) navLinks.classList.remove('active');
+      });
+    });
+    // Хедер при скролле
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      header.classList.toggle('scrolled', window.scrollY > 80);
+    });
+    // Анимация fade-in
+    const fadeElements = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+    fadeElements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

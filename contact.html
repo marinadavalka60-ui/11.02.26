@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Belle Burger | Контакты</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+  <style>
+    /* ---------- ПРЕМИАЛЬНЫЕ СТИЛИ (ТЕ ЖЕ) ---------- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg-dark: #0a0a0a; --bg-card: #141414; --bg-lightdark: #1c1c1c;
+      --gold: #d4af37; --gold-light: #f1e1a8; --gold-dark: #b8960c;
+      --white: #ffffff; --offwhite: #f5f5f5; --gray: #a0a0a0;
+      --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      --shadow-gold: 0 8px 30px rgba(212,175,55,0.2);
+      --gradient-gold: linear-gradient(145deg, #d4af37, #b38b2d);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif; background-color: var(--bg-dark);
+      color: var(--offwhite); line-height: 1.6; font-weight: 300; overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 5px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 700; letter-spacing: 0.03em; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; height: auto; display: block; }
+    .container { max-width: 1300px; margin: 0 auto; padding: 0 30px; }
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .section-title {
+      font-size: 3rem; margin-bottom: 1.5rem; position: relative;
+      display: inline-block; color: var(--white); letter-spacing: 5px;
+      text-shadow: 0 0 10px rgba(212,175,55,0.3);
+    }
+    .section-title span { color: var(--gold); font-style: italic; }
+    .section-title::after {
+      content: ''; position: absolute; bottom: -15px; left: 0;
+      width: 100px; height: 4px; background: var(--gradient-gold);
+      border-radius: 2px; box-shadow: 0 0 10px var(--gold);
+    }
+    .btn {
+      display: inline-block; padding: 16px 44px; border: none;
+      color: var(--bg-dark); font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; background: var(--gradient-gold);
+      transition: var(--transition); cursor: pointer; font-size: 0.9rem;
+      border-radius: 50px; box-shadow: 0 4px 15px rgba(212,175,55,0.3);
+      position: relative; overflow: hidden; z-index: 1;
+    }
+    .btn::before {
+      content: ''; position: absolute; top: 0; left: -100%;
+      width: 100%; height: 100%; background: linear-gradient(145deg, #f1e1a8, #d4af37);
+      transition: left 0.5s; z-index: -1;
+    }
+    .btn:hover { box-shadow: 0 8px 25px rgba(212,175,55,0.6); transform: translateY(-3px); }
+    .btn:hover::before { left: 0; }
+    header {
+      position: fixed; top: 0; left: 0; width: 100%; padding: 25px 60px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 1000; transition: var(--transition); backdrop-filter: blur(15px);
+      background: rgba(10,10,10,0.7); border-bottom: 1px solid rgba(212,175,55,0.2);
+    }
+    header.scrolled { padding: 18px 60px; background: rgba(10,10,10,0.95); border-bottom: 1px solid rgba(212,175,55,0.5); box-shadow: 0 5px 20px rgba(0,0,0,0.4); }
+    .logo {
+      font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 800;
+      color: var(--white); letter-spacing: 8px; text-shadow: 0 0 8px rgba(212,175,55,0.5);
+    }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 45px; }
+    .nav-links a {
+      font-weight: 600; font-size: 0.9rem; letter-spacing: 2.5px; text-transform: uppercase;
+      position: relative; padding-bottom: 8px; color: var(--offwhite); transition: 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0; width: 0%; height: 2px;
+      background: var(--gradient-gold); transition: 0.4s; border-radius: 2px;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: var(--gold); }
+    .nav-links a.active::after { width: 100%; }
+    .burger-menu { display: none; font-size: 2.2rem; color: var(--gold); cursor: pointer; transition: 0.3s; }
+    .burger-menu:hover { transform: scale(1.1); }
+    footer {
+      background: #050505; padding: 70px 0 40px; border-top: 1px solid rgba(212,175,55,0.2);
+    }
+    .footer-content {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; text-align: left; align-items: start;
+    }
+    .footer-logo { font-size: 2.2rem; font-family: 'Playfair Display', serif; color: var(--white); margin-bottom: 15px; }
+    .footer-logo span { color: var(--gold); }
+    .footer-about p { color: var(--gray); margin-bottom: 20px; }
+    .footer-links h4, .footer-social h4 { color: var(--white); font-size: 1.3rem; margin-bottom: 20px; font-family: 'Playfair Display', serif; }
+    .footer-links ul { list-style: none; }
+    .footer-links li { margin-bottom: 12px; }
+    .footer-links a { color: var(--gray); transition: 0.3s; }
+    .footer-links a:hover { color: var(--gold); padding-left: 5px; }
+    .social-icons { display: flex; gap: 20px; }
+    .social-icons a {
+      display: flex; align-items: center; justify-content: center;
+      width: 50px; height: 50px; background: var(--bg-card); border-radius: 50%;
+      color: var(--gray); font-size: 1.5rem; transition: var(--transition);
+      border: 1px solid rgba(212,175,55,0.2);
+    }
+    .social-icons a:hover {
+      background: var(--gold); color: var(--bg-dark); transform: translateY(-8px); border-color: var(--gold);
+    }
+    .copyright {
+      grid-column: span 3; text-align: center; margin-top: 50px;
+      color: var(--gray); font-size: 0.9rem; border-top: 1px solid rgba(212,175,55,0.1); padding-top: 30px;
+    }
+
+    /* ---------- УНИКАЛЬНЫЕ СТИЛИ ДЛЯ КОНТАКТОВ ---------- */
+    .contact-hero {
+      padding: 180px 0 80px;
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                  url('pic/bacground.avif') center/cover fixed;
+      text-align: center;
+    }
+    .contact-hero h1 {
+      font-size: 4.5rem;
+      color: var(--white);
+      text-shadow: 0 0 20px rgba(212,175,55,0.5);
+    }
+    .contact-hero h1 span { color: var(--gold); }
+
+    .contact-section {
+      padding: 100px 0;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+      margin-top: 40px;
+    }
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 35px;
+    }
+    .contact-card {
+      background: var(--bg-card);
+      padding: 35px 30px;
+      border-radius: 30px;
+      border: 1px solid rgba(212,175,55,0.2);
+      transition: var(--transition);
+    }
+    .contact-card:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-gold);
+      transform: translateY(-5px);
+    }
+    .contact-card i {
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .contact-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      color: var(--white);
+    }
+    .contact-card p {
+      color: var(--gray);
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .contact-form {
+      background: var(--bg-card);
+      padding: 50px 45px;
+      border-radius: 40px;
+      border: 1px solid rgba(212,175,55,0.3);
+      box-shadow: var(--shadow-gold);
+    }
+    .contact-form h3 {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 35px;
+    }
+    .form-group {
+      margin-bottom: 25px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 18px 25px;
+      background: var(--bg-dark);
+      border: 1px solid #333;
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      transition: var(--transition);
+      border-radius: 50px;
+      font-size: 1rem;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #0e0e0e;
+      box-shadow: 0 0 15px rgba(212,175,55,0.2);
+    }
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+      border-radius: 30px;
+    }
+
+    .map-section {
+      padding: 40px 0 100px;
+    }
+    .map-container {
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: var(--shadow-gold);
+      border: 2px solid rgba(212,175,55,0.3);
+      height: 450px;
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    @media screen and (max-width: 1024px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-content { grid-template-columns: 1fr 1fr; }
+      .copyright { grid-column: span 2; }
+    }
+    @media screen and (max-width: 900px) {
+      header { padding: 20px 30px; }
+      .nav-links {
+        position: fixed; top: 0; right: -100%; width: 80%; height: 100vh;
+        background: rgba(10,10,10,0.98); backdrop-filter: blur(20px);
+        flex-direction: column; justify-content: center; align-items: center;
+        transition: right 0.6s cubic-bezier(0.77,0,0.175,1);
+        border-left: 1px solid var(--gold); z-index: 999;
+      }
+      .nav-links.active { right: 0; }
+      .nav-links a { font-size: 1.5rem; margin: 20px 0; }
+      .burger-menu { display: block; }
+      .contact-hero h1 { font-size: 3rem; }
+    }
+    @media screen and (max-width: 768px) {
+      .section-title { display: block; text-align: center; }
+      .section-title::after { left: 50%; transform: translateX(-50%); width: 120px; }
+      .footer-content { grid-template-columns: 1fr; text-align: center; }
+      .copyright { grid-column: span 1; }
+      .social-icons { justify-content: center; }
+      .contact-form { padding: 40px 25px; }
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <a href="index.html" class="logo">BELLE<span>BURGER</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Главная</a>
+      <a href="menu.html">Меню</a>
+      <a href="about.html">О нас</a>
+      <a href="contact.html" class="active">Контакты</a>
+    </nav>
+    <div class="burger-menu" id="burger">
+      <i class="fas fa-bars"></i>
+    </div>
+  </header>
+
+  <section class="contact-hero">
+    <div class="container">
+      <h1 class="fade-in">Связь <span>с нами</span></h1>
+    </div>
+  </section>
+
+  <!-- КОНТАКТНАЯ ИНФОРМАЦИЯ И ФОРМА -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Левый блок: карточки контактов -->
+        <div class="contact-info">
+          <div class="contact-card fade-in">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Адрес</h3>
+            <p>Москва, ул. Тверская, 17<br>Бутик-отель «Националь»<br>Вход с ул. Тверская</p>
+          </div>
+          <div class="contact-card fade-in">
+            <i class="fas fa-phone-alt"></i>
+            <h3>Телефоны</h3>
+            <p>Бронирование: +7 (495) 123-45-67<br>VIP-зал: +7 (985) 765-43-21</p>
+          </div>
+          <div class="contact-card fade-in">
+            <i class="fas fa-clock"></i>
+            <h3>Часы работы</h3>
+            <p>Воскресенье – четверг: 12:00 – 00:00<br>Пятница – суббота: 12:00 – 02:00</p>
+          </div>
+          <div class="contact-card fade-in">
+            <i class="fas fa-envelope"></i>
+            <h3>Email</h3>
+            <p>reserve@belleburger.ru<br>info@belleburger.ru</p>
+          </div>
+        </div>
+        <!-- Правый блок: форма бронирования -->
+        <div class="contact-form fade-in">
+          <h3>Забронировать столик</h3>
+          <form>
+            <div class="form-group">
+              <input type="text" placeholder="Ваше имя" required>
+            </div>
+            <div class="form-group">
+              <input type="email" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+              <input type="tel" placeholder="Телефон">
+            </div>
+            <div class="form-group">
+              <textarea placeholder="Дата, время, количество гостей и особые пожелания"></textarea>
+            </div>
+            <button type="submit" class="btn">Отправить запрос</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАРТА -->
+  <section class="map-section">
+    <div class="map-container fade-in">
+    <iframe src="https://yandex.ru/map-widget/v1/?ll=37.613604%2C55.757340&z=17&pt=37.613604%2C55.757340%2Cpm2rdm&l=map&mode=search&text=Москва%2C%20Тверская%20улица%2C%2017" 
+            width="100%" 
+            height="450" 
+            frameborder="0"
+            allowfullscreen="true"
+            style="position: relative; border-radius: 40px; border: 2px solid rgba(212, 175, 55, 0.3); box-shadow: 0 8px 30px rgba(212,175,55,0.2);">
+    </iframe>
+  </div>
+  </section>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-about">
+        <div class="footer-logo">BELLE<span>BURGER</span></div>
+        <p>Ресторан высокой бургерной культуры. Только лучшие ингредиенты, авторский подход и безупречный сервис.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="menu.html">Меню</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="contact.html">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer-social">
+        <h4>Мы в соцсетях</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-telegram-plane"></i></a>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>© 2026 Belle Burger. Все права защищены. Элитная гастрономия.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      navLinks.classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 900) navLinks.classList.remove('active');
+      });
+    });
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      header.classList.toggle('scrolled', window.scrollY > 80);
+    });
+    const fadeElements = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+    fadeElements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
